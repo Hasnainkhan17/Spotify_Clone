@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spotifie — Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <span>Spotifie</span>
+    </div>
+    <nav class="side-nav">
+      <button class="nav-btn active" data-view="home">🏠 Home</button>
+      <button class="nav-btn" data-view="search">🔎 Search</button>
+      <button class="nav-btn" data-view="library">📚 Your Library</button>
+    </nav>
+    <div class="playlists-mini" id="miniPlaylists">
+      <!-- filled by JS -->
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="breadcrumbs">
+        <button class="nav-arrow" id="backBtn">‹</button>
+        <button class="nav-arrow" id="fwdBtn">›</button>
+      </div>
+      <div class="search-wrap" id="searchBar" hidden>
+        <input id="searchInput" type="text" placeholder="Search songs, artists..." />
+      </div>
+      <div class="profile">
+        <div class="avatar">SB</div>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <h2>Good Evening</h2>
+      <div class="featured-grid" id="featuredGrid">
+        <!-- playlist cards injected by JS -->
+      </div>
+
+      <h3 class="mt">Made for you</h3>
+      <div class="mix-row" id="mixRow">
+        <!-- mixes injected by JS -->
+      </div>
+    </section>
+
+    <!-- SEARCH VIEW -->
+    <section id="view-search" class="view">
+      <h2>Search</h2>
+      <p class="muted">Find your favorite tracks.</p>
+      <div class="search-wrap">
+        <input id="searchInputAlt" type="text" placeholder="Type to filter…" />
+      </div>
+      <ul class="tracklist" id="searchResults"></ul>
+    </section>
+
+    <!-- LIBRARY VIEW -->
+    <section id="view-library" class="view">
+      <h2>Your Library</h2>
+      <div class="library-grid" id="libraryGrid">
+        <!-- same playlists as home -->
+      </div>
+    </section>
+
+    <!-- PLAYLIST VIEW -->
+    <section id="view-playlist" class="view">
+      <div class="playlist-hero" id="playlistHero">
+        <img id="playlistCover" alt="cover">
+        <div>
+          <div class="muted">Playlist</div>
+          <h1 id="playlistTitle">—</h1>
+          <p id="playlistDesc" class="muted">—</p>
+        </div>
+      </div>
+      <div class="playlist-actions">
+        <button id="playlistPlay" class="pill primary">▶ Play</button>
+        <button class="pill">❤</button>
+        <button class="pill">⋯</button>
+      </div>
+      <ul class="tracklist" id="trackList"></ul>
+    </section>
+  </main>
+
+  <!-- PLAYER -->
+  <footer class="player">
+    <div class="now">
+      <img id="npCover" class="np-cover" alt="">
+      <div>
+        <div id="npTitle" class="np-title">Nothing playing</div>
+        <div id="npArtist" class="np-artist muted">—</div>
+      </div>
+      <button id="likeBtn" class="icon">❤</button>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-row">
+        <button id="shuffleBtn" class="icon">🔀</button>
+        <button id="prevBtn" class="icon">⏮</button>
+        <button id="playBtn" class="play icon">▶</button>
+        <button id="nextBtn" class="icon">⏭</button>
+        <button id="repeatBtn" class="icon">🔁</button>
+      </div>
+      <div class="progress-row">
+        <span id="curTime" class="time">0:00</span>
+        <input id="seekBar" type="range" min="0" max="100" value="0" />
+        <span id="durTime" class="time">0:00</span>
+      </div>
+    </div>
+
+    <div class="volume">
+      <span>🔊</span>
+      <input id="volBar" type="range" min="0" max="1" step="0.01" value="0.8" />
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
